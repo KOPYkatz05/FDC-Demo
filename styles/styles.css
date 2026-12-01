@@ -4,6 +4,28 @@
   navigation: auto;
 }
 
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 :root {
   --ink: #173b3f;
   --muted: #5e7473;
@@ -37,6 +59,11 @@ img {
   max-width: 100%; 
 }
 
+img:not(.logo):not(.hero-image) {
+  animation: fade-in-up linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
 a { 
   color: inherit; 
 }
@@ -80,6 +107,7 @@ p {
 .logo { 
   width: 156px; 
   height: auto; 
+  animation: fade-in 0.8s ease-out both;
 }
 
 nav { 
@@ -128,7 +156,7 @@ nav a:not(.button):hover, .site-footer a:hover {
 }
 
 main { 
-  overflow: hidden; 
+  overflow-x: clip; 
 }
 
 .hero { 
@@ -138,6 +166,7 @@ main {
   align-items: end; 
   padding: clamp(2rem, 8vw, 7rem); 
   isolation: isolate; 
+  animation: fade-in 0.8s ease-out both;
 }
 
 .hero::after { 
