@@ -31,7 +31,7 @@
   --muted: #5e7473;
   --cream: #f8f5ef;
   --paper: #fffdf9;
-  --mint: #C2E0D6;
+  --mint: #D6E2DC;
   --sage: #8fb4a6;
   --coral: #e98b71;
   --line: #d6e2dc;
@@ -238,7 +238,7 @@ main {
 .contact-section,
 .scheduler,
 .appointment-intro {
-  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 8vw, 8rem);
+  padding: clamp(2rem, 1vw, 1rem) clamp(1.5rem, 8vw, 8rem);
 }
 
 .about {
@@ -322,6 +322,15 @@ fieldset {
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 18px;
+}
+
+.form-step[hidden],
+#request-confirmation[hidden] {
+  display: none;
+}
+
+.form-step {
+  background: var(--paper);
 }
 
 legend {
@@ -424,6 +433,31 @@ select {
 .step-controls button:disabled {
   cursor: not-allowed;
   opacity: .5;
+}
+
+#request-summary {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, .6fr) 1fr;
+  gap: 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+#request-confirmation {
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--mint);
 }
 
 .contact-section {
@@ -534,6 +568,11 @@ select {
   .contact-card,
   .site-footer {
     grid-template-columns: 1fr;
+  }
+
+  .summary-row {
+    grid-template-columns: 1fr;
+    gap: .25rem;
   }
 
   .contact-card article:last-child {

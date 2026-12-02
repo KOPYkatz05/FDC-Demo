@@ -6,8 +6,8 @@
   <meta name="description" content="Request an appointment with Family Dental Center in Blackfoot, Idaho.">
   <title>Request an Appointment | Family Dental Center</title>
 
-  <!-- Adjust these image, stylesheet, and page paths to match your project. -->
   <link rel="stylesheet" href="styles/styles.css">
+  <script src="scripts/appointment.js" defer></script>
 </head>
 
 <body>
@@ -38,10 +38,8 @@
       <p>Fields marked “required” must be completed.</p>
       <p>Please call the office instead of including confidential medical information.</p>
 
-      <!-- HTML outline: all steps stay visible until step navigation is added.
-           JavaScript will update progress, show one step at a time, validate
-           each step, preserve answers, and fill the review summary.
-           Sending must stay disabled until a working submission service exists. -->
+      <!-- JavaScript controls the visible step, validation, and review summary.
+           This demo stays entirely in the browser and does not send data. -->
       <p id="step-status">Step 1 of 4</p>
       <progress id="appointment-progress" value="1" max="4">1 of 4</progress>
 
@@ -127,24 +125,22 @@
 
         <fieldset class="form-step" id="step-review">
           <legend>Step four: Review your request</legend>
-          <div id="request-summary">
+          <div id="request-summary" aria-live="polite">
             <!-- JavaScript will display the patient's choices here as text. -->
           </div>
           <p>Your appointment is not booked until the office contacts you to confirm.</p>
-          <button class="button" type="submit" disabled>Send appointment request</button>
+          <button class="button" type="submit">Send appointment request</button>
         </fieldset>
 
-        <!-- Keep these disabled until JavaScript step navigation is added. -->
         <div class="step-controls">
-          <button type="button" id="previous-step" disabled>Back</button>
-          <button type="button" id="next-step" disabled>Next</button>
+          <button type="button" id="previous-step">Back</button>
+          <button type="button" id="next-step">Next</button>
         </div>
       </form>
 
-      <!-- Show only after a successful response from the submission service. -->
-      <section id="request-confirmation" hidden>
-        <h2 id="confirmation-heading">Your request has been sent.</h2>
-        <p>Our scheduling coordinator will contact you to confirm your appointment.</p>
+      <section id="request-confirmation" hidden aria-live="polite" tabindex="-1">
+        <h2 id="confirmation-heading">Your request is ready.</h2>
+        <p>This front-end demo does not send data, but your completed request was reviewed successfully. A live version would send it to the scheduling coordinator here.</p>
       </section>
     </section>
 
