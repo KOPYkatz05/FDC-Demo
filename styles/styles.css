@@ -213,6 +213,45 @@ main {
   text-decoration: none;
   font-weight: 600;
 }
+
+@keyframes fall-in {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fall {
+  opacity: 0;
+  animation: fall-in .8s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+.hero-eyebrow {
+  --delay: .1s;
+}
+
+.hero-title {
+  --delay: .3s;
+}
+
+.hero-description {
+  --delay: .55s;
+}
+
+.scroll-link {
+  --delay: .8s;
+}
 .appointment-banner,
 .two-columns {
   display: grid;
@@ -577,5 +616,13 @@ select {
 
   .contact-card article:last-child {
     grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fall {
+    opacity: 1;
+    animation: none;
+    transform: none;
   }
 }
